@@ -1,0 +1,52 @@
+/*
+  ============================================================
+  CALENDRIER DE L'AVENT LINKEDIN 2026 : le seul fichier à éditer
+  ============================================================
+  Chaque jour : remplis l'entrée du jour, puis git commit + push.
+
+  Champs d'un post (tous optionnels) :
+    title : titre court affiché dans la fenêtre
+    text  : texte du post (les retours à la ligne sont conservés)
+    url   : lien vers le post LinkedIn (bouton "Voir sur LinkedIn")
+    tags  : liste de hashtags, ex. ["Python", "Django"]
+    image : URL ou chemin d'une image (ex. "img/j01.png")
+
+  Exemple :
+    { day: 1, title: "Mon premier post", text: "Le texte...", url: "https://www.linkedin.com/posts/...", tags: ["Python"], image: "" },
+
+  Tester une date : ouvrir index.html?date=2026-12-12
+  Réinitialiser les portes ouvertes : index.html?reset
+*/
+
+window.ADVENT = {
+  year: 2026,
+  profile: "https://www.linkedin.com/in/oduval/",
+  site: "https://duval.dev",
+};
+
+window.ADVENT_POSTS = [
+  { day: 1,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 2,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 3,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 4,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 5,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 6,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 7,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 8,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 9,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 10, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 11, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 12, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 13, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 14, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 15, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 16, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 17, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 18, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 19, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 20, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 21, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 22, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 23, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 24, title: "", text: "", url: "", tags: [], image: "" },
+];

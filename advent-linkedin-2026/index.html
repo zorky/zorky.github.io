@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de l'Avent LinkedIn 2026 · Olivier Duval</title>
+<meta name="description" content="24 posts LinkedIn, un par jour du 1er au 24 décembre 2026. Calendrier de l'Avent en pixel art.">
+<meta name="theme-color" content="#12102b">
+<meta property="og:title" content="Calendrier de l'Avent LinkedIn 2026">
+<meta property="og:description" content="Un post par jour, du 1er au 24 décembre. Version pixel art.">
+<meta property="og:type" content="website">
+<link rel="icon" id="fav" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12102b; --bg2:#1d1b45; --red:#e8334a; --red-d:#a31d34;
+  --green:#2fbf5b; --green-d:#1b7a3a; --navy:#2b3a8f; --navy-d:#1a2466;
+  --gold:#ffd23f; --ice:#bfd9ff;
+  --f-px:'Press Start 2P',ui-monospace,Menlo,Consolas,monospace;
+  --f-txt:'VT323',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;min-height:100vh;color:#fff;font-family:var(--f-txt);font-size:22px;
+  background:linear-gradient(#0b0a22 0%,#12102b 45%,#241a52 100%) fixed;overflow-x:hidden;
+}
+img{image-rendering:pixelated}
+#sky,#snow{position:fixed;inset:0;pointer-events:none}
+#sky{z-index:0}
+#snow{z-index:1;width:100%;height:100%}
+.star{position:absolute;width:4px;height:4px;background:#fff;animation:tw 2.4s steps(2) infinite}
+@keyframes tw{50%{opacity:.15}}
+
+main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:24px 16px 24px}
+
+/* En-tête */
+header{text-align:center;padding:16px 0 8px}
+.hero{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,4vw,40px)}
+.hero img{width:clamp(48px,12vw,96px);height:auto}
+h1{
+  font:400 clamp(15px,4.2vw,32px)/1.5 var(--f-px);margin:0;color:var(--gold);
+  text-shadow:4px 4px 0 var(--red-d);
+}
+h1 small{display:block;color:#fff;font-size:.62em;margin-top:10px;text-shadow:3px 3px 0 var(--navy-d)}
+.sub{font-size:26px;color:var(--ice);margin:14px 0 0}
+.prog{display:flex;gap:3px;margin:20px auto 8px;max-width:520px}
+.prog i{flex:1;height:10px;background:#2a2760}
+.prog i.on{background:var(--green)}
+.prog i.on:nth-child(3n){background:var(--red)}
+.status{font:400 10px/1.8 var(--f-px);color:var(--gold);text-align:center;margin:8px 0 28px}
+
+/* Grille */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;padding:6px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+
+/* Portes */
+.door{
+  all:unset;box-sizing:border-box;position:relative;display:block;aspect-ratio:1;
+  cursor:pointer;perspective:420px;--c:var(--red);--cd:var(--red-d);
+}
+.door.v1{--c:var(--green);--cd:var(--green-d)}
+.door.v2{--c:var(--navy);--cd:var(--navy-d)}
+.door:focus-visible{outline:4px solid #fff;outline-offset:6px}
+.inside,.face{position:absolute;inset:0;display:grid;place-items:center}
+.inside{
+  background:#0b0a1f;
+  box-shadow:inset 0 0 0 4px #000,0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000;
+}
+.inside img{width:62%;height:62%;object-fit:contain;animation:bob 1.6s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.inside .n{position:absolute;left:8px;top:8px;font:400 9px var(--f-px);color:var(--gold)}
+.face{
+  background:var(--c);overflow:hidden;transform-origin:left center;
+  backface-visibility:hidden;transition:transform .5s steps(6);
+  box-shadow:inset -4px -4px 0 var(--cd),inset 4px 4px 0 rgba(255,255,255,.25),
+    0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000;
+}
+.face b{
+  font:400 clamp(13px,3.4vw,26px) var(--f-px);color:var(--gold);
+  text-shadow:3px 3px 0 rgba(0,0,0,.45);position:relative;top:7%;
+}
+.face::before{ /* neige sur le haut de la porte */
+  content:"";position:absolute;left:0;right:0;top:0;height:24%;background:#fff;
+  clip-path:polygon(0 0,100% 0,100% 55%,88% 55%,88% 85%,72% 85%,72% 50%,58% 50%,58% 75%,40% 75%,40% 45%,24% 45%,24% 70%,10% 70%,10% 50%,0 50%);
+}
+.face::after{ /* poignée */
+  content:"";position:absolute;right:11%;top:56%;width:8%;height:8%;min-width:5px;min-height:5px;
+  background:var(--gold);box-shadow:2px 2px 0 rgba(0,0,0,.4);
+}
+.door.opened .face{transform:rotateY(-115deg)}
+.door:not(.locked):not(.opened):hover .face{filter:brightness(1.18)}
+.door.locked .face{filter:brightness(.55) saturate(.7)}
+.door .lock{position:absolute;right:10%;bottom:10%;width:14%;height:auto;z-index:2}
+.door.shake{animation:shake .4s steps(4)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.door.today::after{
+  content:"";position:absolute;inset:-11px;border:4px solid var(--gold);
+  animation:blink 1s steps(2) infinite;pointer-events:none;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* Fenêtre du post */
+dialog{border:0;padding:0;background:transparent;color:#fff;width:min(640px,calc(100vw - 28px));overflow:visible}
+dialog::backdrop{background:rgba(5,4,20,.85)}
+.card{
+  position:relative;background:var(--bg2);padding:32px 28px 28px;
+  max-height:calc(100vh - 56px);overflow:auto;
+  box-shadow:0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000,
+    inset 0 0 0 4px var(--gold),inset 0 0 0 8px #000;
+}
+.badge{display:inline-block;font:400 11px var(--f-px);color:#000;background:var(--gold);padding:7px 9px}
+.card h2{font:400 clamp(12px,3vw,17px)/1.7 var(--f-px);margin:18px 0 12px}
+.card p{font-size:26px;line-height:1.15;margin:0 0 14px;white-space:pre-line;color:#e9e6ff}
+.card p.empty{color:var(--ice)}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px;font-size:22px;color:var(--ice)}
+.shot{display:block;max-width:100%;height:auto;margin:0 0 14px;border:4px solid #000;image-rendering:auto}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:22px}
+.actions .grp{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;text-decoration:none;
+  font:400 11px/1 var(--f-px);color:#fff;background:var(--red);padding:12px 14px;
+  box-shadow:inset -4px -4px 0 var(--red-d),inset 4px 4px 0 rgba(255,255,255,.3),
+    0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000;
+}
+.btn.alt{background:var(--navy);box-shadow:inset -4px -4px 0 var(--navy-d),inset 4px 4px 0 rgba(255,255,255,.3),
+    0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:translateY(4px)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.btn[disabled]{opacity:.3;cursor:default;filter:none;transform:none}
+.x{position:absolute;right:16px;top:14px;padding:9px 10px}
+
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;display:none;
+  background:#000;border:4px solid var(--gold);color:#fff;font:400 11px/1.8 var(--f-px);
+  padding:12px 14px;max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{display:block}
+
+footer{text-align:center;margin-top:40px;font-size:22px;color:var(--ice);line-height:1.2}
+footer a{color:var(--gold)}
+.floor{
+  position:relative;z-index:2;height:44px;margin-top:8px;background:#e8f1ff;
+  clip-path:polygon(0 40%,6% 40%,6% 15%,14% 15%,14% 45%,22% 45%,22% 20%,33% 20%,33% 50%,41% 50%,41% 25%,52% 25%,52% 45%,60% 45%,60% 15%,71% 15%,71% 40%,80% 40%,80% 20%,90% 20%,90% 50%,100% 50%,100% 100%,0 100%);
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main>
+  <header>
+    <div class="hero" aria-hidden="true">
+      <img data-spr="tree" alt="">
+      <img data-spr="star" alt="">
+      <img data-spr="snowman" alt="">
+    </div>
+    <h1>CALENDRIER DE L'AVENT<small>LINKEDIN 2026</small></h1>
+    <p class="sub">Un post par jour, du 1er au 24 décembre</p>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div class="status" id="status" role="status"></div>
+  </header>
+
+  <section class="grid" id="grid" aria-label="Calendrier de l'Avent"></section>
+  <noscript><p style="text-align:center">JavaScript est nécessaire pour ouvrir les portes du calendrier.</p></noscript>
+
+  <footer>
+    <p>Retrouve-moi sur <a id="lk-profile" href="https://www.linkedin.com/in/oduval/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    · <a id="lk-site" href="https://duval.dev" target="_blank" rel="noopener noreferrer">duval.dev</a></p>
+  </footer>
+</main>
+<div class="floor" aria-hidden="true"></div>
+
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="posts.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const CFG = window.ADVENT || {};
+  const YEAR = CFG.year || 2026;
+  const POSTS = new Map((window.ADVENT_POSTS || []).map(p => [p.day, p]));
+  const params = new URLSearchParams(location.search);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+
+  if (CFG.profile) $('#lk-profile').href = CFG.profile;
+  if (CFG.site) { $('#lk-site').href = CFG.site; $('#lk-site').textContent = CFG.site.replace(/^https?:\/\//, ''); }
+
+  /* ---------- Sprites pixel art (grilles de caractères) ---------- */
+  const PAL = {K:'#1a1030',R:'#e8334a',r:'#a31d34',G:'#2fbf5b',g:'#1b7a3a',Y:'#ffd23f',O:'#ff9f1c',W:'#ffffff',B:'#c47a35'};
+  const SPRITES = {
+    tree:[
+      '.....YY.....','....YYYY....','.....GG.....','....GGGG....','...GGRGGG...','..GGGGGYGG..',
+      '....GGGG....','...GGGGGG...','..GGYGGGRG..','.GGGGGGGGGG.','.....BB.....','.....BB.....'],
+    gift:[
+      '............','...RR..RR...','....RRRR....','.RRRRYYRRRR.','.rrrrYYrrrr.','..GGGYYGGG..',
+      '..GGGYYGGG..','..GGGYYGGG..','..GGGYYGGG..','..gggYYggg..','..gggYYggg..','............'],
+    star:[
+      '.....YY.....','.....YY.....','....YYYY....','YYYYYYYYYYYY','.YYYYYYYYYY.','..YYYYYYYY..',
+      '...YYYYYY...','..YYYYYYYY..','..YYY..YYY..','.YYY....YYY.','.YY......YY.','............'],
+    bell:[
+      '.....RR.....','....YYYY....','...YYYYYY...','..YYWYYYYY..','..YYWYYYYY..','..YYYYYYYY..',
+      '.YYYYYYYYYY.','.OOOOOOOOOO.','YYYYYYYYYYYY','.....OO.....','....OOOO....','............'],
+    cane:[
+      '...WWRRWW...','..RR....RR..','..WW....WW..','..RR....RR..','..WW........','..RR........',
+      '..WW........','..RR........','..WW........','..RR........','..WW........','............'],
+    snowman:[
+      '....KKKK....','....KKKK....','...KKKKKK...','....WWWW....','...WKWWKW...','...WWOOWW...',
+      '....RRRR....','..WWWWWWWW..','..WWKWWWWW..','..WWWWKWWW..','..WWWWWWWW..','...WWWWWW...'],
+    ginger:[
+      '....BBBB....','...BBKBKB...','...BBBBBB...','BBBBBBBBBBBB','WBBBBBBBBBBW','...BBBBBB...',
+      '...BBRRBB...','...BBBBBB...','...BBRRBB...','..BBBBBBBB..','..BBB..BBB..','.WBB....BBW.'],
+    holly:[
+      '............','............','..GG....GG..','.GGGG..GGGG.','.GGGGRRGGGG.','..GGGRRGGG..',
+      '....RRRR....','.....RR.....','............','............','............','............'],
+    lock:[
+      '..YYYY..','.Y....Y.','.Y....Y.','YYYYYYYY','YYYKKYYY','YYYKKYYY','YYYYYYYY','YYYYYYYY'],
+  };
+  const ORDER = ['tree','gift','star','bell','cane','snowman','ginger','holly'];
+  const cache = {};
+  function sprite(name){
+    if (cache[name]) return cache[name];
+    const rows = SPRITES[name];
+    let x0 = 99, y0 = 99, x1 = -1, y1 = -1;
+    rows.forEach((r, y) => [...r].forEach((c, x) => {
+      if (c !== '.') { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    }));
+    const cv = document.createElement('canvas');
+    cv.width = x1 - x0 + 1; cv.height = y1 - y0 + 1;
+    const cx = cv.getContext('2d');
+    rows.forEach((r, y) => [...r].forEach((c, x) => {
+      if (c !== '.') { cx.fillStyle = PAL[c]; cx.fillRect(x - x0, y - y0, 1, 1); }
+    }));
+    return cache[name] = cv.toDataURL();
+  }
+  const spriteFor = d => d === 24 ? 'star' : ORDER[(d - 1) % ORDER.length];
+  document.querySelectorAll('[data-spr]').forEach(i => i.src = sprite(i.dataset.spr));
+  $('#fav').href = sprite('tree');
+
+  /* ---------- Date (Europe/Paris) ---------- */
+  function today(){
+    const o = params.get('date');
+    const s = o && /^\d{4}-\d{2}-\d{2}$/.test(o) ? o
+      : new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+    const [y, m, d] = s.split('-').map(Number);
+    return {y, m, d};
+  }
+  const T = today();
+  const inDec = T.y === YEAR && T.m === 12;
+  const U = (T.y < YEAR || (T.y === YEAR && T.m < 12)) ? 0 : inDec ? Math.min(T.d, 24) : 24;
+
+  /* ---------- État (portes ouvertes) ---------- */
+  const KEY = `advent-${YEAR}-opened`;
+  if (params.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} }
+  let opened = new Set();
+  try { opened = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...opened])); } catch (e) {} };
+
+  /* ---------- Ciel, neige ---------- */
+  const sky = $('#sky');
+  for (let i = 0; i < 48; i++) {
+    const s = document.createElement('i');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 75 + '%';
+    s.style.animationDelay = (Math.random() * 2.4).toFixed(2) + 's';
+    if (Math.random() < .2) s.style.width = s.style.height = '6px';
+    sky.appendChild(s);
+  }
+  const cv = $('#snow'), cx = cv.getContext('2d');
+  let W = 0, H = 0, flakes = [];
+  const mk = init => {
+    const r = Math.random(), z = r < .6 ? 1 : r < .9 ? 2 : 3;
+    return {x: Math.random() * W, y: init ? Math.random() * H : -8, z, s: z * 2, v: z * .5 + .4, a: Math.random() * 6.28};
+  };
+  function resize(){
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    flakes = Array.from({length: Math.round(W / 12)}, () => mk(true));
+    if (reduce) draw();
+  }
+  function draw(){
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = '#fff';
+    for (const f of flakes) {
+      cx.globalAlpha = .35 + f.z * .2;
+      cx.fillRect(Math.round(f.x / 2) * 2, Math.round(f.y / 2) * 2, f.s, f.s);
+    }
+    cx.globalAlpha = 1;
+  }
+  function tick(){
+    for (const f of flakes) {
+      f.y += f.v; f.a += .02; f.x += Math.sin(f.a) * .3 * f.z;
+      if (f.y > H) Object.assign(f, mk(false));
+    }
+    draw();
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', resize);
+  resize();
+  if (!reduce) requestAnimationFrame(tick);
+
+  /* ---------- Progression ---------- */
+  $('#prog').innerHTML = Array.from({length: 24}, (_, i) => `<i class="${i < U ? 'on' : ''}"></i>`).join('');
+  $('#status').textContent = U === 0 ? 'OUVERTURE LE 1ER DÉCEMBRE'
+    : (inDec && T.d <= 24) ? `JOUR ${U} / 24` : 'LES 24 POSTS SONT LÀ !';
+
+  /* ---------- Grille ---------- */
+  const grid = $('#grid'), doors = {};
+  const label = d => `Jour ${d}` + (d > U ? ', verrouillé' : opened.has(d) ? ', ouvert' : '');
+  for (let d = 1; d <= 24; d++) {
+    const locked = d > U, isOpen = !locked && opened.has(d);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `door v${d % 3}` + (locked ? ' locked' : '') + (isOpen ? ' opened' : '') + (inDec && d === T.d && d <= 24 ? ' today' : '');
+    b.dataset.day = d;
+    b.setAttribute('aria-label', label(d));
+    b.innerHTML = `<span class="inside"><i class="n" style="font-style:normal">${d}</i><img src="${sprite(spriteFor(d))}" alt=""></span>`
+      + `<span class="face"><b>${d}</b></span>`
+      + (locked ? `<img class="lock" src="${sprite('lock')}" alt="">` : '');
+    grid.appendChild(b);
+    doors[d] = b;
+  }
+
+  /* ---------- Toast ---------- */
+  let tt;
+  function toast(msg){
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  /* ---------- Fenêtre du post ---------- */
+  const dlg = $('#dlg');
+  function markOpened(d){
+    if (opened.has(d)) return;
+    opened.add(d); save();
+    doors[d].classList.add('opened');
+    doors[d].setAttribute('aria-label', label(d));
+  }
+  function render(d){
+    const p = POSTS.get(d) || {};
+    const url = safeUrl(p.url), img = safeUrl(p.image) || (p.image && !/^[a-z]+:/i.test(p.image) ? p.image : '');
+    const hasContent = p.title || p.text || url;
+    const tags = (p.tags || []).map(t => `<span>#${esc(String(t).replace(/^#/, ''))}</span>`).join('');
+    dlg.innerHTML = `<div class="card">
+      <button class="btn alt x" data-close aria-label="Fermer">X</button>
+      <span class="badge">JOUR ${d}</span>
+      <h2 id="dlg-title">${esc(p.title || '')}</h2>
+      ${img ? `<img class="shot" src="${esc(img)}" alt="">` : ''}
+      ${p.text ? `<p>${esc(p.text)}</p>` : ''}
+      ${hasContent ? '' : '<p class="empty">Le post arrive… Il sera publié sur LinkedIn dans la journée. Repasse un peu plus tard !</p>'}
+      ${tags ? `<div class="tags">${tags}</div>` : ''}
+      <div class="actions">
+        <div class="grp">
+          <button class="btn alt" data-nav="-1" ${d <= 1 ? 'disabled' : ''} aria-label="Jour précédent">&#9664; PRÉC.</button>
+          <button class="btn alt" data-nav="1" ${d >= U ? 'disabled' : ''} aria-label="Jour suivant">SUIV. &#9654;</button>
+        </div>
+        ${url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">VOIR SUR LINKEDIN &#9654;</a>` : ''}
+      </div></div>`;
+  }
+  let current = 0;
+  function show(d){
+    current = d;
+    render(d);
+    if (!dlg.open) dlg.showModal();
+    try { history.replaceState(null, '', '#' + d); } catch (e) {}
+  }
+  function go(d){ markOpened(d); show(d); }
+
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.door'); if (!b) return;
+    const d = +b.dataset.day;
+    if (d > U) {
+      b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+      toast(`PATIENCE ! CE POST SORT LE ${d === 1 ? '1ER' : d} DÉCEMBRE`);
+      return;
+    }
+    const first = !opened.has(d);
+    markOpened(d);
+    if (first && !reduce) setTimeout(() => show(d), 450); else show(d);
+  });
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('[data-close]')) return dlg.close();
+    const n = e.target.closest('[data-nav]');
+    if (n && !n.disabled) go(current + +n.dataset.nav);
+  });
+  dlg.addEventListener('close', () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} });
+  addEventListener('keydown', e => {
+    if (!dlg.open) return;
+    const cur = current;
+    if (e.key === 'ArrowLeft' && cur > 1) go(cur - 1);
+    if (e.key === 'ArrowRight' && cur < U) go(cur + 1);
+  });
+
+  // Lien direct : index.html#5
+  const h = +location.hash.slice(1);
+  if (h >= 1 && h <= U) go(h);
+})();
+</script>
+</body>
+</html>
