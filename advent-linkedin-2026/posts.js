@@ -25,7 +25,7 @@ window.ADVENT = {
 };
 
 window.ADVENT_POSTS = [
-  { day: 1,  title: "De Docling à Qdrant", text: "", url: "https://lnkd.in/p/eaK3D4We", tags: [], image: "" },
+  { day: 1,  title: "De Docling à Qdrant", text: "", url: "https://lnkd.in/p/eaK3D4We", tags: ["Docling", "Qdrant", "IA", "GenIA"], image: "" },
   { day: 2,  title: "", text: "", url: "", tags: [], image: "" },
   { day: 3,  title: "", text: "", url: "", tags: [], image: "" },
   { day: 4,  title: "", text: "", url: "", tags: [], image: "" },
