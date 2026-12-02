@@ -6,7 +6,20 @@
     <atom:link href="https://duval.dev/advent-linkedin-2026/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Un post LinkedIn par jour, du 1er au 24 décembre 2026.</description>
     <language>fr</language>
-    <lastBuildDate>Tue, 01 Dec 2026 20:58:54 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 10:31:55 GMT</lastBuildDate>
+    <item>
+      <title>Jour 2 : SSE et streaming pour les chatbots</title>
+      <link>https://lnkd.in/p/eXAYCYug</link>
+      <guid isPermaLink="false">advent-2026-2</guid>
+      <pubDate>Wed, 02 Dec 2026 07:00:00 GMT</pubDate>
+      <category>SSE</category>
+      <category>IAG</category>
+      <category>IA</category>
+      <category>Streaming</category>
+      <description>Post LinkedIn : https://lnkd.in/p/eXAYCYug
+
+Calendrier : https://duval.dev/advent-linkedin-2026/#2</description>
+    </item>
     <item>
       <title>Jour 1 : De Docling à Qdrant</title>
       <link>https://lnkd.in/p/eaK3D4We</link>
