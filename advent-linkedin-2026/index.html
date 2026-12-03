@@ -319,7 +319,15 @@ footer a{color:var(--gold)}
   /* ---------- Grille ---------- */
   const grid = $('#grid'), doors = {};
   const label = d => `Jour ${d}` + (d > U ? ', verrouillé' : opened.has(d) ? ', ouvert' : '');
-  for (let d = 1; d <= 24; d++) {
+  // Ordre mélangé mais fixe (graine = année) : identique pour tous les visiteurs.
+  // ?order=asc affiche les cases dans l'ordre.
+  const order = Array.from({length: 24}, (_, i) => i + 1);
+  if (params.get('order') !== 'asc') {
+    let a = YEAR >>> 0;
+    const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  }
+  for (const d of order) {
     const locked = d > U, isOpen = !locked && opened.has(d);
     const b = document.createElement('button');
     b.type = 'button';
