@@ -30,7 +30,7 @@ window.ADVENT_POSTS = [
   { day: 3,  title: "Git : SSH et AddKeysToAgent (pour ne pas retaper sa passphrase)", text: "", url: "https://lnkd.in/p/eNFKeKrk", tags: ["git", "SSH", "gitlab", "github", "tips"], image: "" },
   { day: 4,  title: "Qdrant et la recherche hybride dense + sparse", text: "", url: "https://lnkd.in/p/eUbrPw2J", tags: ["BM25", "Qdrant", "Hybrid"], image: "" },
   { day: 5,  title: "KeePass : le coffre ultime", text: "", url: "https://lnkd.in/p/enKm9XTw", tags: ["keepass", "cyber", "security", "passwords"], image: "" },
-  { day: 6,  title: "", text: "", url: "", tags: [], image: "" },
+  { day: 6,  title: "MCP et agents : aura-t-on encore besoin d'interfaces web à terme ?", text: "", url: "https://lnkd.in/p/eVP2deaE", tags: ["MCP", "IA", "Agents", "DevOps", "Python", "GenAI", "UI"], image: "" },
   { day: 7,  title: "", text: "", url: "", tags: [], image: "" },
   { day: 8,  title: "", text: "", url: "", tags: [], image: "" },
   { day: 9,  title: "", text: "", url: "", tags: [], image: "" },

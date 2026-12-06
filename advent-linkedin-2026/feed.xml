@@ -6,7 +6,23 @@
     <atom:link href="https://duval.dev/advent-linkedin-2026/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Un post LinkedIn par jour, du 1er au 24 décembre 2026.</description>
     <language>fr</language>
-    <lastBuildDate>Sat, 05 Dec 2026 11:03:12 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 10:00:27 GMT</lastBuildDate>
+    <item>
+      <title>Jour 6 : MCP et agents : aura-t-on encore besoin d&apos;interfaces web à terme ?</title>
+      <link>https://lnkd.in/p/eVP2deaE</link>
+      <guid isPermaLink="false">advent-2026-6</guid>
+      <pubDate>Sun, 06 Dec 2026 07:00:00 GMT</pubDate>
+      <category>MCP</category>
+      <category>IA</category>
+      <category>Agents</category>
+      <category>DevOps</category>
+      <category>Python</category>
+      <category>GenAI</category>
+      <category>UI</category>
+      <description>Post LinkedIn : https://lnkd.in/p/eVP2deaE
+
+Calendrier : https://duval.dev/advent-linkedin-2026/#6</description>
+    </item>
     <item>
       <title>Jour 5 : KeePass : le coffre ultime</title>
       <link>https://lnkd.in/p/enKm9XTw</link>
