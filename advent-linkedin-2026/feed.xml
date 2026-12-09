@@ -6,7 +6,20 @@
     <atom:link href="https://duval.dev/advent-linkedin-2026/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Un post LinkedIn par jour, du 1er au 24 décembre 2026.</description>
     <language>fr</language>
-    <lastBuildDate>Tue, 08 Dec 2026 12:35:50 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:08:04 GMT</lastBuildDate>
+    <item>
+      <title>Jour 9 : A/B Testing Qwen 4 vs Qwen 3.8</title>
+      <link>https://lnkd.in/p/euReREuw</link>
+      <guid isPermaLink="false">advent-2026-9</guid>
+      <pubDate>Wed, 09 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Qwen</category>
+      <category>GenAI</category>
+      <category>EDD</category>
+      <category>Evaluation</category>
+      <description>Post LinkedIn : https://lnkd.in/p/euReREuw
+
+Calendrier : https://duval.dev/advent-linkedin-2026/#9</description>
+    </item>
     <item>
       <title>Jour 8 : Docling, OCR et VLM</title>
       <link>https://lnkd.in/p/e-Y3Ttg4</link>
