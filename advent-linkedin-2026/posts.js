@@ -34,7 +34,7 @@ window.ADVENT_POSTS = [
   { day: 7,  title: "Claude Code : les output styles", text: "", url: "https://lnkd.in/p/em7VjM86", tags: ["Claude", "ClaudeCode", "Tips", "DevX"], image: "" },
   { day: 8,  title: "Docling, OCR et VLM", text: "", url: "https://lnkd.in/p/e-Y3Ttg4", tags: ["Qdrant", "RAG", "IA", "VLM", "OCR", "Docling"], image: "" },
   { day: 9,  title: "A/B Testing Qwen 4 vs Qwen 3.8", text: "", url: "https://lnkd.in/p/euReREuw", tags: ["Qwen", "GenAI", "EDD", "Evaluation"], image: "" },
-  { day: 10, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 10, title: "Claude et sécurité : PrePrompt et PreToolUse", text: "", url: "https://lnkd.in/p/eqP3NneQ", tags: ["Claude", "ClaudeCode", "Security", "Secrets", "Hooks"], image: "" },
   { day: 11, title: "", text: "", url: "", tags: [], image: "" },
   { day: 12, title: "", text: "", url: "", tags: [], image: "" },
   { day: 13, title: "", text: "", url: "", tags: [], image: "" },
