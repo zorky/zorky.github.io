@@ -1,0 +1,2417 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Georjadit</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Comic Sans MS","Trebuchet MS",system-ui,sans-serif;background:radial-gradient(circle,#e5b887 0%,#b87c4c 100%);color:#1e293b;padding:1.5rem}body { display: block; min-height: 100vh; font-family: 'Nunito', sans-serif; background: radial-gradient(circle, #e5b887 0%, #b87c4c 100%); color: #1e293b; padding: 1.5rem; box-sizing: border-box; }
+.ecran-accueil, .ecran-carte-centree { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 3rem); }
+.couvercle-boite { width: 100%; max-width: 520px; background: radial-gradient(circle, #fff3bf 0%, #ffd43b 55%, #fab005 100%); border: 10px solid #fff; border-radius: 36px; box-shadow: 0 20px 0 #d97706, 0 30px 50px rgba(0,0,0,0.4); padding: 2.5rem 2rem; text-align: center; }
+.titre-boite h1 { font-family: 'Fredoka', sans-serif; font-size: 4rem; margin: 0; color: #ffd43b; -webkit-text-stroke: 3.5px #1864ab; text-shadow: 4px 5px 0 #1864ab; transform: rotate(-2deg); }
+.slogan { font-weight: 800; color: #1864ab; font-size: 1.1rem; margin: 0.3rem 0 1.5rem; background: rgba(255,255,255,0.75); display: inline-block; padding: 0.3rem 1.2rem; border-radius: 20px; }
+.mascotte-scene { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 1rem 0 2rem; }
+.avatar-george { font-size: 3.5rem; background: #fff; padding: 1rem 1.8rem; border-radius: 30px; border: 5px solid #fa5252; box-shadow: 0 8px 0 #c92a2a; }
+.bulle { font-size: 2rem; }
+.actions-accueil { display: flex; flex-direction: column; gap: 1rem; max-width: 310px; margin: 0 auto 2rem; }
+.btn-principal { background: #fa5252; color: #fff; border: none; padding: 0.95rem 1.6rem; font-family: 'Fredoka', sans-serif; font-size: 1.3rem; border-radius: 50px; box-shadow: 0 5px 0 #c92a2a; cursor: pointer; }
+.btn-principal.plein { width: 100%; margin-top: 1.5rem; }
+.btn-secondaire { background: #1c7ed6; color: #fff; border: none; padding: 0.85rem 1.5rem; font-family: 'Fredoka', sans-serif; font-size: 1.15rem; border-radius: 50px; box-shadow: 0 5px 0 #1864ab; cursor: pointer; }
+.infos-boite { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+.infos-boite span { background: #fff; border: 2px solid #1864ab; color: #1864ab; font-weight: 800; padding: 0.3rem 0.8rem; border-radius: 12px; font-size: 0.9rem; }
+.panneau-config { width: 100%; max-width: 480px; background: #fff; border-radius: 28px; border: 6px solid #ffd43b; box-shadow: 0 15px 35px rgba(0,0,0,0.3); padding: 2rem; }
+.panneau-config h2 { font-family: 'Fredoka', sans-serif; color: #1864ab; font-size: 1.9rem; margin: 0.8rem 0 0.3rem; text-align: center; }
+.aide-config { text-align: center; color: #64748b; font-weight: 600; margin-bottom: 1.5rem; }
+.btn-retour { background: #f1f5f9; border: none; padding: 0.5rem 1rem; border-radius: 12px; font-weight: 800; color: #475569; cursor: pointer; }
+.selecteur-nombre { display: flex; justify-content: space-between; align-items: center; background: #fff9db; border: 2px solid #fcc419; padding: 0.9rem 1.2rem; border-radius: 16px; margin-bottom: 1.5rem; font-weight: 800; }
+.compteur-boutons { display: flex; align-items: center; gap: 1rem; }
+.compteur-boutons button { width: 36px; height: 36px; border-radius: 50%; border: none; background: #1c7ed6; color: #fff; font-size: 1.3rem; font-weight: bold; cursor: pointer; }
+.compteur-boutons button:disabled { background: #cbd5e1; }
+.compteur-boutons strong { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; color: #1864ab; }
+.grille-prenoms { display: flex; flex-direction: column; gap: 0.8rem; max-height: 300px; overflow-y: auto; }
+.champ-joueur { display: flex; flex-direction: column; gap: 0.25rem; }
+.champ-joueur label { font-size: 0.85rem; font-weight: 800; color: #1864ab; }
+.champ-joueur input { padding: 0.7rem 1rem; border-radius: 12px; border: 2px solid #cbd5e1; font-family: inherit; font-size: 1rem; font-weight: 700; }
+.boite-header { max-width: 1000px; margin: 0 auto 1.8rem; }
+.barre-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.nav-droite { display: flex; gap: 0.5rem; }
+.btn-nav { background: #fff; border: 2px solid #1864ab; color: #1864ab; padding: 0.5rem 1rem; border-radius: 14px; font-weight: 800; cursor: pointer; }
+.btn-mute { background: #2b8a3e; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 14px; font-weight: 800; cursor: pointer; }
+.btn-mute.actif { background: #fa5252; }
+.logo-badge.mini { background: linear-gradient(135deg, #ffd43b, #fcc419); padding: 0.3rem 1.5rem; border-radius: 18px; border: 4px solid #1c7ed6; box-shadow: 0 5px 0 #1864ab; }
+.logo-badge.mini h1 { font-family: 'Fredoka', sans-serif; font-size: 2rem; margin: 0; color: #ffd43b; -webkit-text-stroke: 2px #1864ab; text-shadow: 2px 2px 0 #1864ab; }
+.filtres-categories { margin-top: 1.2rem; display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+.filtres-categories button { background: #fff; color: #1864ab; border: 2px solid #1c7ed6; border-radius: 20px; padding: 0.35rem 0.95rem; font-weight: 800; cursor: pointer; }
+.filtres-categories button.active { background: #1c7ed6; color: #fff; }
+.plateau { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 290px; gap: 2rem; }
+@media (max-width: 800px) { .plateau { grid-template-columns: 1fr; } }
+.zone-cartes { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+.carte { width: 250px; height: 360px; border-radius: 20px; box-sizing: border-box; user-select: none; }
+.pile-container { position: relative; width: 250px; height: 360px; cursor: pointer; }
+.dos-carte { position: absolute; inset: 0; background: radial-gradient(circle, #fff3bf, #ffd43b 65%, #fab005); border: 8px solid #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; }
+.pile-fond-1 { transform: rotate(-4deg) translate(-5px, 4px); }
+.pile-fond-2 { transform: rotate(3deg) translate(5px, 6px); }
+.mascotte-badge { font-size: 2.8rem; background: #fff; width: 75px; height: 75px; line-height: 75px; border-radius: 50%; border: 4px solid #fa5252; margin-bottom: 0.5rem; }
+.dos-logo { font-family: 'Fredoka', sans-serif; font-size: 2rem; color: #1c7ed6; text-shadow: 2px 2px 0 #fff; }
+.compteur-pile { font-weight: 800; color: #5c3c00; margin: 0.5rem 0 1rem; }
+.btn-piocher { background: #fa5252; color: #fff; border: none; padding: 0.6rem 1.6rem; font-family: 'Fredoka', sans-serif; font-size: 1.1rem; border-radius: 50px; box-shadow: 0 4px 0 #c92a2a; cursor: pointer; }
+.face-carte { background: #fff; border: 8px solid #1c7ed6; box-shadow: 0 14px 30px rgba(0,0,0,0.3); padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; }
+.face-carte.piege { border-color: #fa5252; }
+.carte-header { display: flex; justify-content: space-between; align-items: center; }
+.header-droite { display: flex; gap: 0.4rem; align-items: center; }
+.btn-repeter { background: #f1f5f9; border: none; border-radius: 8px; padding: 0.25rem 0.5rem; cursor: pointer; }
+.badge-cat { background: #e7f5ff; color: #1864ab; font-weight: 800; padding: 0.3rem 0.8rem; border-radius: 12px; font-size: 0.85rem; }
+.chrono { font-family: 'Fredoka', sans-serif; background: #fff9db; padding: 0.3rem 0.7rem; border-radius: 12px; border: 2px solid #fcc419; }
+.chrono.urgent { background: #ffe3e3; border-color: #fa5252; color: #c92a2a; }
+.carte-body { text-align: center; }
+.annonce { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; margin-bottom: 0.8rem; }
+.valide { color: #2b8a3e; } .attention { color: #c92a2a; }
+.consigne { font-size: 1.3rem; font-weight: 800; }
+.carte-footer { text-align: center; font-size: 0.85rem; font-weight: 800; color: #64748b; border-top: 2px dashed #e2e8f0; padding-top: 0.6rem; }
+.emplacement-vide { border: 4px dashed rgba(255,255,255,0.7); background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 800; padding: 1.5rem; }
+.panneau-scores { background: #fff; border-radius: 20px; padding: 1.2rem; border: 4px solid #ffd43b; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.scores-entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+.scores-entete h3 { font-family: 'Fredoka', sans-serif; margin: 0; color: #1864ab; }
+.btn-lien { background: none; border: none; color: #1c7ed6; font-weight: 800; cursor: pointer; font-size: 0.85rem; }
+.liste-joueurs { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.liste-joueurs li { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.55rem 0.8rem; border-radius: 10px; font-weight: 700; }
+.score-actions { display: flex; align-items: center; gap: 0.4rem; }
+.btn-m, .btn-p { width: 28px; height: 28px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.btn-m { background: #ffe3e3; color: #c92a2a; } .btn-p { background: #d3f9d8; color: #2b8a3e; }
+.barre-haut-scores { display: flex; justify-content: space-between; align-items: center; }
+.liste-classement { list-style: none; padding: 0; margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.liste-classement li { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1.1rem; border-radius: 14px; background: #f8fafc; border: 2px solid #e2e8f0; }
+.liste-classement li.premier { background: #fff9db; border-color: #fcc419; }
+.rang-nom { display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem; }
+.badge-points { background: #1c7ed6; color: #fff; font-family: 'Fredoka', sans-serif; padding: 0.3rem 0.8rem; border-radius: 20px; }
+.actions-scores-bas { display: flex; flex-direction: column; gap: 0.8rem; text-align: center; }
+.btn-reset { background: #f1f5f9; border: none; padding: 0.7rem; border-radius: 12px; font-weight: 800; color: #64748b; cursor: pointer; }
+.aucun-score { text-align: center; padding: 2rem 0; color: #64748b; font-weight: 700; }
+.hidden{display:none!important}</style></head><body>
+<section id="page-accueil" class="ecran-accueil"><div class="couvercle-boite"><div class="titre-boite"><h1>Georjadit</h1><p class="slogan">Le jeu inspiré de Jacques a dit !</p></div><div class="mascotte-scene"><span class="bulle">📣</span><div class="avatar-george">🧢👦🧣</div><span class="bulle">🎵</span></div><div class="actions-accueil"><button class="btn-principal" onclick="allerConfig()">🎲 Commencer une partie</button><button class="btn-secondaire" onclick="afficherPage('scores')">🏆 Liste des scores</button></div><div class="infos-boite"><span>🎂 6+ ans</span><span>👥 2-10 joueurs</span><span>⏱️ 15-20 min</span></div></div></section>
+<section id="page-config" class="ecran-carte-centree hidden"><div class="panneau-config"><button class="btn-retour" onclick="afficherPage('accueil')">← Accueil</button><h2>👥 Configuration</h2><p class="aide-config">Réglez la partie et entrez les prénoms des joueurs.</p><div class="selecteur-nombre"><span>Nombre de joueurs :</span><div class="compteur-boutons"><button onclick="changerNbJoueurs(-1)">-</button><strong id="txt-nb-joueurs">3</strong><button onclick="changerNbJoueurs(1)">+</button></div></div><div class="selecteur-nombre"><span>⏱️ Chrono par carte :</span><div id="zone-durees" style="display:flex;gap:0.4rem;"></div></div><div id="grille-prenoms" class="grille-prenoms"></div><button class="btn-principal plein" onclick="demarrerPartie()">🚀 Lancer la partie !</button></div></section>
+<div id="page-jeu" class="hidden"><header class="boite-header"><div class="barre-nav"><button class="btn-nav" onclick="afficherPage('accueil')">🏠 Accueil</button><div class="logo-badge mini"><h1>Georjadit</h1></div><div class="nav-droite"><button class="btn-nav" onclick="afficherPage('scores')">🏆 Scores</button><button id="btn-mute" class="btn-mute" onclick="basculerMute()">🔊 Son</button></div></div><div id="filtres-categories" class="filtres-categories"></div></header><main class="plateau"><section class="zone-cartes"><div class="pile-container" onclick="piocherCarte()"><div class="carte dos-carte pile-fond-2"></div><div class="carte dos-carte pile-fond-1"></div><div class="carte dos-carte pile-dessus"><div class="mascotte-badge">🧢🧣</div><span class="dos-logo">Georjadit</span><span id="compteur-pile" class="compteur-pile"></span><button class="btn-piocher">Piocher !</button></div></div><div id="zone-carte-active"></div></section><aside class="panneau-scores"><div class="scores-entete"><h3>🏆 Points</h3><button class="btn-lien" onclick="afficherPage('scores')">Classement →</button></div><ul id="liste-joueurs-jeu" class="liste-joueurs"></ul></aside></main></div>
+<section id="page-scores" class="ecran-carte-centree hidden"><div class="panneau-config"><div class="barre-haut-scores"><button class="btn-retour" onclick="afficherPage('accueil')">← Accueil</button><button id="btn-retour-jeu" class="btn-nav hidden" onclick="afficherPage('jeu')">🎲 Retour au jeu</button></div><h2>🏆 Classement & Scores</h2><div id="contenu-scores"></div></div></section><script>
+const TOUTES_LES_CARTES = [
+  {
+    "id": 1,
+    "georjadit": true,
+    "texte": "Imite un flamant rose sur une patte pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 2,
+    "georjadit": false,
+    "texte": "Imite un flamant rose sur une patte pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 3,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un flamant rose sur une patte !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 4,
+    "georjadit": true,
+    "texte": "Imite un gorille qui se tape le torse pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 5,
+    "georjadit": false,
+    "texte": "Imite un gorille qui se tape le torse pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 6,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un gorille qui se tape le torse !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 7,
+    "georjadit": true,
+    "texte": "Imite un pingouin qui marche pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 8,
+    "georjadit": false,
+    "texte": "Imite un pingouin qui marche pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 9,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un pingouin qui marche !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 10,
+    "georjadit": true,
+    "texte": "Imite une poule qui picore pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 11,
+    "georjadit": false,
+    "texte": "Imite une poule qui picore pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 12,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de une poule qui picore !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 13,
+    "georjadit": true,
+    "texte": "Imite un kangourou qui bondit pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 14,
+    "georjadit": false,
+    "texte": "Imite un kangourou qui bondit pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 15,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un kangourou qui bondit !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 16,
+    "georjadit": true,
+    "texte": "Imite un serpent qui rampe debout pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 17,
+    "georjadit": false,
+    "texte": "Imite un serpent qui rampe debout pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 18,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un serpent qui rampe debout !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 19,
+    "georjadit": true,
+    "texte": "Imite un T-Rex avec des tout petits bras pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 20,
+    "georjadit": false,
+    "texte": "Imite un T-Rex avec des tout petits bras pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 21,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un T-Rex avec des tout petits bras !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 22,
+    "georjadit": true,
+    "texte": "Imite un crabe qui marche de côté pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 23,
+    "georjadit": false,
+    "texte": "Imite un crabe qui marche de côté pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 24,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un crabe qui marche de côté !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 25,
+    "georjadit": true,
+    "texte": "Imite une grenouille prête à sauter pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 26,
+    "georjadit": false,
+    "texte": "Imite une grenouille prête à sauter pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 27,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de une grenouille prête à sauter !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 28,
+    "georjadit": true,
+    "texte": "Imite un éléphant avec sa trompe pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 29,
+    "georjadit": false,
+    "texte": "Imite un éléphant avec sa trompe pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 30,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un éléphant avec sa trompe !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 31,
+    "georjadit": true,
+    "texte": "Imite un chat qui fait sa toilette pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 32,
+    "georjadit": false,
+    "texte": "Imite un chat qui fait sa toilette pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 33,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un chat qui fait sa toilette !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 34,
+    "georjadit": true,
+    "texte": "Imite un chien qui remue la queue pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 35,
+    "georjadit": false,
+    "texte": "Imite un chien qui remue la queue pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 36,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un chien qui remue la queue !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 37,
+    "georjadit": true,
+    "texte": "Imite un hibou qui tourne la tête pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 38,
+    "georjadit": false,
+    "texte": "Imite un hibou qui tourne la tête pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 39,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un hibou qui tourne la tête !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 40,
+    "georjadit": true,
+    "texte": "Imite un poisson hors de l'eau pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 41,
+    "georjadit": false,
+    "texte": "Imite un poisson hors de l'eau pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 42,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un poisson hors de l'eau !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 43,
+    "georjadit": true,
+    "texte": "Imite un cheval au galop pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 44,
+    "georjadit": false,
+    "texte": "Imite un cheval au galop pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 45,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un cheval au galop !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 46,
+    "georjadit": true,
+    "texte": "Imite un paresseux au ralenti pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 47,
+    "georjadit": false,
+    "texte": "Imite un paresseux au ralenti pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 48,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un paresseux au ralenti !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 49,
+    "georjadit": true,
+    "texte": "Imite une pieuvre qui agite ses tentacules pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 50,
+    "georjadit": false,
+    "texte": "Imite une pieuvre qui agite ses tentacules pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 51,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de une pieuvre qui agite ses tentacules !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 52,
+    "georjadit": true,
+    "texte": "Imite un caméléon qui louche pendant 4 secondes !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 53,
+    "georjadit": false,
+    "texte": "Imite un caméléon qui louche pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 54,
+    "georjadit": true,
+    "texte": "Fais le cri et la posture de un caméléon qui louche !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 55,
+    "georjadit": true,
+    "texte": "Mime un chef d'orchestre passionné sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 56,
+    "georjadit": false,
+    "texte": "Mime un chef d'orchestre passionné sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 57,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un chef d'orchestre passionné !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 58,
+    "georjadit": true,
+    "texte": "Mime un pizzaiolo qui fait tourner sa pâte sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 59,
+    "georjadit": false,
+    "texte": "Mime un pizzaiolo qui fait tourner sa pâte sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 60,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un pizzaiolo qui fait tourner sa pâte !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 61,
+    "georjadit": true,
+    "texte": "Mime un funambule sur un fil sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 62,
+    "georjadit": false,
+    "texte": "Mime un funambule sur un fil sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 63,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un funambule sur un fil !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 64,
+    "georjadit": true,
+    "texte": "Mime un boxeur au ralenti sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 65,
+    "georjadit": false,
+    "texte": "Mime un boxeur au ralenti sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 66,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un boxeur au ralenti !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 67,
+    "georjadit": true,
+    "texte": "Mime un photographe de mode sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 68,
+    "georjadit": false,
+    "texte": "Mime un photographe de mode sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 69,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un photographe de mode !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 70,
+    "georjadit": true,
+    "texte": "Mime un DJ qui mixe un tube sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 71,
+    "georjadit": false,
+    "texte": "Mime un DJ qui mixe un tube sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 72,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un DJ qui mixe un tube !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 73,
+    "georjadit": true,
+    "texte": "Mime un astronaute qui marche sur la Lune sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 74,
+    "georjadit": false,
+    "texte": "Mime un astronaute qui marche sur la Lune sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 75,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un astronaute qui marche sur la Lune !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 76,
+    "georjadit": true,
+    "texte": "Mime un serveur avec un plateau lourd sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 77,
+    "georjadit": false,
+    "texte": "Mime un serveur avec un plateau lourd sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 78,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un serveur avec un plateau lourd !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 79,
+    "georjadit": true,
+    "texte": "Mime un rockeur qui fait un solo de guitare sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 80,
+    "georjadit": false,
+    "texte": "Mime un rockeur qui fait un solo de guitare sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 81,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un rockeur qui fait un solo de guitare !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 82,
+    "georjadit": true,
+    "texte": "Mime un magicien qui sort un lapin sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 83,
+    "georjadit": false,
+    "texte": "Mime un magicien qui sort un lapin sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 84,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un magicien qui sort un lapin !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 85,
+    "georjadit": true,
+    "texte": "Mime un tennisman qui fait un service sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 86,
+    "georjadit": false,
+    "texte": "Mime un tennisman qui fait un service sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 87,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un tennisman qui fait un service !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 88,
+    "georjadit": true,
+    "texte": "Mime un surfer sur une grosse vague sans parler !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 89,
+    "georjadit": false,
+    "texte": "Mime un surfer sur une grosse vague sans parler !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 90,
+    "georjadit": true,
+    "texte": "Fais la pose statique de un surfer sur une grosse vague !",
+    "categorie": "Mime"
+  },
+  {
+    "id": 91,
+    "georjadit": true,
+    "texte": "Touche quelque chose de rouge en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 92,
+    "georjadit": false,
+    "texte": "Touche quelque chose de rouge en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 93,
+    "georjadit": true,
+    "texte": "Touche quelque chose de bleu en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 94,
+    "georjadit": false,
+    "texte": "Touche quelque chose de bleu en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 95,
+    "georjadit": true,
+    "texte": "Touche quelque chose de jaune en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 96,
+    "georjadit": true,
+    "texte": "Touche quelque chose de vert en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 97,
+    "georjadit": true,
+    "texte": "Touche quelque chose de rond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 98,
+    "georjadit": true,
+    "texte": "Touche quelque chose de carré en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 99,
+    "georjadit": true,
+    "texte": "Touche quelque chose en bois en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 100,
+    "georjadit": false,
+    "texte": "Touche quelque chose en bois en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 101,
+    "georjadit": true,
+    "texte": "Touche quelque chose en métal en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 102,
+    "georjadit": false,
+    "texte": "Touche quelque chose en métal en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 103,
+    "georjadit": true,
+    "texte": "Touche quelque chose de doux en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 104,
+    "georjadit": false,
+    "texte": "Touche quelque chose de doux en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 105,
+    "georjadit": true,
+    "texte": "Touche quelque chose qui brille en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 106,
+    "georjadit": true,
+    "texte": "Touche une chaussure en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 107,
+    "georjadit": true,
+    "texte": "Touche un mur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 108,
+    "georjadit": false,
+    "texte": "Touche un mur en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 109,
+    "georjadit": true,
+    "texte": "Touche une porte en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 110,
+    "georjadit": false,
+    "texte": "Touche une porte en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 111,
+    "georjadit": true,
+    "texte": "Touche le plafond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 112,
+    "georjadit": true,
+    "texte": "Touche ta propre ombre en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 113,
+    "georjadit": false,
+    "texte": "Touche ta propre ombre en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 114,
+    "georjadit": true,
+    "texte": "Touche un vêtement à rayures en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 115,
+    "georjadit": true,
+    "texte": "Touche quelque chose de blanc en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 116,
+    "georjadit": false,
+    "texte": "Touche quelque chose de blanc en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 117,
+    "georjadit": true,
+    "texte": "Touche quelque chose de noir en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 118,
+    "georjadit": false,
+    "texte": "Touche quelque chose de noir en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 119,
+    "georjadit": true,
+    "texte": "Touche un objet plus petit que ta main en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 120,
+    "georjadit": true,
+    "texte": "Touche un interrupteur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 121,
+    "georjadit": false,
+    "texte": "Touche un interrupteur en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 122,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose de rouge en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 123,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose de bleu en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 124,
+    "georjadit": false,
+    "texte": "Montre du doigt quelque chose de bleu en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 125,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose de jaune en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 126,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose de vert en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 127,
+    "georjadit": false,
+    "texte": "Montre du doigt quelque chose de vert en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 128,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose de rond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 129,
+    "georjadit": false,
+    "texte": "Montre du doigt quelque chose de rond en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 130,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose de carré en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 131,
+    "georjadit": false,
+    "texte": "Montre du doigt quelque chose de carré en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 132,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose en bois en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 133,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose en métal en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 134,
+    "georjadit": false,
+    "texte": "Montre du doigt quelque chose en métal en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 135,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose de doux en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 136,
+    "georjadit": false,
+    "texte": "Montre du doigt quelque chose de doux en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 137,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose qui brille en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 138,
+    "georjadit": true,
+    "texte": "Montre du doigt une chaussure en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 139,
+    "georjadit": false,
+    "texte": "Montre du doigt une chaussure en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 140,
+    "georjadit": true,
+    "texte": "Montre du doigt un mur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 141,
+    "georjadit": false,
+    "texte": "Montre du doigt un mur en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 142,
+    "georjadit": true,
+    "texte": "Montre du doigt une porte en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 143,
+    "georjadit": false,
+    "texte": "Montre du doigt une porte en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 144,
+    "georjadit": true,
+    "texte": "Montre du doigt le plafond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 145,
+    "georjadit": false,
+    "texte": "Montre du doigt le plafond en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 146,
+    "georjadit": true,
+    "texte": "Montre du doigt ta propre ombre en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 147,
+    "georjadit": true,
+    "texte": "Montre du doigt un vêtement à rayures en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 148,
+    "georjadit": false,
+    "texte": "Montre du doigt un vêtement à rayures en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 149,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose de blanc en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 150,
+    "georjadit": true,
+    "texte": "Montre du doigt quelque chose de noir en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 151,
+    "georjadit": true,
+    "texte": "Montre du doigt un objet plus petit que ta main en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 152,
+    "georjadit": false,
+    "texte": "Montre du doigt un objet plus petit que ta main en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 153,
+    "georjadit": true,
+    "texte": "Montre du doigt un interrupteur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 154,
+    "georjadit": false,
+    "texte": "Montre du doigt un interrupteur en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 155,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose de rouge en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 156,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose de bleu en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 157,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur quelque chose de bleu en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 158,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose de jaune en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 159,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur quelque chose de jaune en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 160,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose de vert en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 161,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose de rond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 162,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur quelque chose de rond en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 163,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose de carré en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 164,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur quelque chose de carré en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 165,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose en bois en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 166,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur quelque chose en bois en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 167,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose en métal en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 168,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose de doux en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 169,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose qui brille en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 170,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur quelque chose qui brille en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 171,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur une chaussure en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 172,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur un mur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 173,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur un mur en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 174,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur une porte en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 175,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur le plafond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 176,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur le plafond en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 177,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur ta propre ombre en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 178,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur ta propre ombre en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 179,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur un vêtement à rayures en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 180,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur un vêtement à rayures en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 181,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose de blanc en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 182,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur quelque chose de blanc en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 183,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur quelque chose de noir en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 184,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur un objet plus petit que ta main en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 185,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur un objet plus petit que ta main en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 186,
+    "georjadit": true,
+    "texte": "Va poser ton coude sur un interrupteur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 187,
+    "georjadit": false,
+    "texte": "Va poser ton coude sur un interrupteur en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 188,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose de rouge en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 189,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose de bleu en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 190,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose de jaune en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 191,
+    "georjadit": false,
+    "texte": "Salue de la main quelque chose de jaune en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 192,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose de vert en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 193,
+    "georjadit": false,
+    "texte": "Salue de la main quelque chose de vert en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 194,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose de rond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 195,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose de carré en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 196,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose en bois en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 197,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose en métal en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 198,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose de doux en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 199,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose qui brille en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 200,
+    "georjadit": false,
+    "texte": "Salue de la main quelque chose qui brille en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 201,
+    "georjadit": true,
+    "texte": "Salue de la main une chaussure en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 202,
+    "georjadit": false,
+    "texte": "Salue de la main une chaussure en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 203,
+    "georjadit": true,
+    "texte": "Salue de la main un mur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 204,
+    "georjadit": true,
+    "texte": "Salue de la main une porte en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 205,
+    "georjadit": false,
+    "texte": "Salue de la main une porte en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 206,
+    "georjadit": true,
+    "texte": "Salue de la main le plafond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 207,
+    "georjadit": true,
+    "texte": "Salue de la main ta propre ombre en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 208,
+    "georjadit": false,
+    "texte": "Salue de la main ta propre ombre en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 209,
+    "georjadit": true,
+    "texte": "Salue de la main un vêtement à rayures en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 210,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose de blanc en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 211,
+    "georjadit": false,
+    "texte": "Salue de la main quelque chose de blanc en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 212,
+    "georjadit": true,
+    "texte": "Salue de la main quelque chose de noir en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 213,
+    "georjadit": true,
+    "texte": "Salue de la main un objet plus petit que ta main en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 214,
+    "georjadit": false,
+    "texte": "Salue de la main un objet plus petit que ta main en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 215,
+    "georjadit": true,
+    "texte": "Salue de la main un interrupteur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 216,
+    "georjadit": false,
+    "texte": "Salue de la main un interrupteur en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 217,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose de rouge en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 218,
+    "georjadit": false,
+    "texte": "Fixe du regard quelque chose de rouge en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 219,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose de bleu en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 220,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose de jaune en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 221,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose de vert en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 222,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose de rond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 223,
+    "georjadit": false,
+    "texte": "Fixe du regard quelque chose de rond en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 224,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose de carré en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 225,
+    "georjadit": false,
+    "texte": "Fixe du regard quelque chose de carré en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 226,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose en bois en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 227,
+    "georjadit": false,
+    "texte": "Fixe du regard quelque chose en bois en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 228,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose en métal en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 229,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose de doux en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 230,
+    "georjadit": false,
+    "texte": "Fixe du regard quelque chose de doux en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 231,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose qui brille en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 232,
+    "georjadit": false,
+    "texte": "Fixe du regard quelque chose qui brille en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 233,
+    "georjadit": true,
+    "texte": "Fixe du regard une chaussure en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 234,
+    "georjadit": true,
+    "texte": "Fixe du regard un mur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 235,
+    "georjadit": true,
+    "texte": "Fixe du regard une porte en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 236,
+    "georjadit": true,
+    "texte": "Fixe du regard le plafond en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 237,
+    "georjadit": true,
+    "texte": "Fixe du regard ta propre ombre en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 238,
+    "georjadit": false,
+    "texte": "Fixe du regard ta propre ombre en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 239,
+    "georjadit": true,
+    "texte": "Fixe du regard un vêtement à rayures en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 240,
+    "georjadit": false,
+    "texte": "Fixe du regard un vêtement à rayures en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 241,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose de blanc en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 242,
+    "georjadit": true,
+    "texte": "Fixe du regard quelque chose de noir en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 243,
+    "georjadit": false,
+    "texte": "Fixe du regard quelque chose de noir en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 244,
+    "georjadit": true,
+    "texte": "Fixe du regard un objet plus petit que ta main en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 245,
+    "georjadit": true,
+    "texte": "Fixe du regard un interrupteur en moins de 5 secondes !",
+    "categorie": "Rapidité"
+  },
+  {
+    "id": 246,
+    "georjadit": false,
+    "texte": "Fixe du regard un interrupteur en moins de 5 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 247,
+    "georjadit": true,
+    "texte": "Tiens en équilibre sur le pied gauche les bras en croix !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 248,
+    "georjadit": false,
+    "texte": "Tiens en équilibre sur le pied gauche les bras en croix !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 249,
+    "georjadit": true,
+    "texte": "Tiens en équilibre sur le pied gauche les bras en croix pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 250,
+    "georjadit": true,
+    "texte": "Tiens en équilibre sur le pied droit les yeux fermés !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 251,
+    "georjadit": false,
+    "texte": "Tiens en équilibre sur le pied droit les yeux fermés !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 252,
+    "georjadit": true,
+    "texte": "Tiens en équilibre sur le pied droit les yeux fermés pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 253,
+    "georjadit": true,
+    "texte": "Fais la chaise imaginaire contre un mur (ou dans le vide) !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 254,
+    "georjadit": false,
+    "texte": "Fais la chaise imaginaire contre un mur (ou dans le vide) !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 255,
+    "georjadit": true,
+    "texte": "Fais la chaise imaginaire contre un mur (ou dans le vide) pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 256,
+    "georjadit": true,
+    "texte": "Touche ton genou gauche avec ton coude droit !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 257,
+    "georjadit": false,
+    "texte": "Touche ton genou gauche avec ton coude droit !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 258,
+    "georjadit": true,
+    "texte": "Touche ton genou gauche avec ton coude droit pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 259,
+    "georjadit": true,
+    "texte": "Touche ton talon droit avec ta main gauche derrière ton dos !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 260,
+    "georjadit": false,
+    "texte": "Touche ton talon droit avec ta main gauche derrière ton dos !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 261,
+    "georjadit": true,
+    "texte": "Touche ton talon droit avec ta main gauche derrière ton dos pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 262,
+    "georjadit": true,
+    "texte": "Fais trois grands sauts de grenouille sur place !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 263,
+    "georjadit": false,
+    "texte": "Fais trois grands sauts de grenouille sur place !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 264,
+    "georjadit": true,
+    "texte": "Fais trois grands sauts de grenouille sur place pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 265,
+    "georjadit": true,
+    "texte": "Tourne trois fois sur toi-même sans perdre l'équilibre !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 266,
+    "georjadit": false,
+    "texte": "Tourne trois fois sur toi-même sans perdre l'équilibre !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 267,
+    "georjadit": true,
+    "texte": "Tourne trois fois sur toi-même sans perdre l'équilibre pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 268,
+    "georjadit": true,
+    "texte": "Mets-toi sur la pointe des pieds et grandis-toi au maximum !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 269,
+    "georjadit": false,
+    "texte": "Mets-toi sur la pointe des pieds et grandis-toi au maximum !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 270,
+    "georjadit": true,
+    "texte": "Mets-toi sur la pointe des pieds et grandis-toi au maximum pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 271,
+    "georjadit": true,
+    "texte": "Accroupis-toi en boule comme un hérisson !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 272,
+    "georjadit": false,
+    "texte": "Accroupis-toi en boule comme un hérisson !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 273,
+    "georjadit": true,
+    "texte": "Accroupis-toi en boule comme un hérisson pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 274,
+    "georjadit": true,
+    "texte": "Fais cinq petits sauts à cloche-pied en reculant !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 275,
+    "georjadit": false,
+    "texte": "Fais cinq petits sauts à cloche-pied en reculant !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 276,
+    "georjadit": true,
+    "texte": "Fais cinq petits sauts à cloche-pied en reculant pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 277,
+    "georjadit": true,
+    "texte": "Touche tes orteils sans plier les genoux !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 278,
+    "georjadit": false,
+    "texte": "Touche tes orteils sans plier les genoux !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 279,
+    "georjadit": true,
+    "texte": "Touche tes orteils sans plier les genoux pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 280,
+    "georjadit": true,
+    "texte": "Fais la planche debout en restant raide comme un piquet !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 281,
+    "georjadit": false,
+    "texte": "Fais la planche debout en restant raide comme un piquet !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 282,
+    "georjadit": true,
+    "texte": "Fais la planche debout en restant raide comme un piquet pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 283,
+    "georjadit": true,
+    "texte": "Marche au ralenti comme dans un film d'action !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 284,
+    "georjadit": false,
+    "texte": "Marche au ralenti comme dans un film d'action !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 285,
+    "georjadit": true,
+    "texte": "Marche au ralenti comme dans un film d'action pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 286,
+    "georjadit": true,
+    "texte": "Fais un grand écart facial (ou essaie sans te faire mal !) !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 287,
+    "georjadit": false,
+    "texte": "Fais un grand écart facial (ou essaie sans te faire mal !) !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 288,
+    "georjadit": true,
+    "texte": "Fais un grand écart facial (ou essaie sans te faire mal !) pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 289,
+    "georjadit": true,
+    "texte": "Mets tes deux mains sur ta tête et tes pieds joints !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 290,
+    "georjadit": false,
+    "texte": "Mets tes deux mains sur ta tête et tes pieds joints !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 291,
+    "georjadit": true,
+    "texte": "Mets tes deux mains sur ta tête et tes pieds joints pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 292,
+    "georjadit": true,
+    "texte": "Croise les jambes et touche ton nez avec ton pouce !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 293,
+    "georjadit": false,
+    "texte": "Croise les jambes et touche ton nez avec ton pouce !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 294,
+    "georjadit": true,
+    "texte": "Croise les jambes et touche ton nez avec ton pouce pendant 5 secondes !",
+    "categorie": "Sport & Équilibre"
+  },
+  {
+    "id": 295,
+    "georjadit": true,
+    "texte": "Fais ta plus belle grimace en tirant la langue !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 296,
+    "georjadit": false,
+    "texte": "Fais ta plus belle grimace en tirant la langue !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 297,
+    "georjadit": true,
+    "texte": "Fais ta plus belle grimace en tirant la langue en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 298,
+    "georjadit": true,
+    "texte": "Gonfle tes joues comme un hamster et tape dessus doucement !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 299,
+    "georjadit": false,
+    "texte": "Gonfle tes joues comme un hamster et tape dessus doucement !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 300,
+    "georjadit": true,
+    "texte": "Gonfle tes joues comme un hamster et tape dessus doucement en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 301,
+    "georjadit": true,
+    "texte": "Parle avec une voix de robot : « JE SUIS UN ROBOT » !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 302,
+    "georjadit": false,
+    "texte": "Parle avec une voix de robot : « JE SUIS UN ROBOT » !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 303,
+    "georjadit": true,
+    "texte": "Parle avec une voix de robot : « JE SUIS UN ROBOT » en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 304,
+    "georjadit": true,
+    "texte": "Chante « Joyeux Anniversaire » avec une voix d'opéra !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 305,
+    "georjadit": false,
+    "texte": "Chante « Joyeux Anniversaire » avec une voix d'opéra !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 306,
+    "georjadit": true,
+    "texte": "Chante « Joyeux Anniversaire » avec une voix d'opéra en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 307,
+    "georjadit": true,
+    "texte": "Ris comme un méchant de dessin animé pendant 3 secondes !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 308,
+    "georjadit": false,
+    "texte": "Ris comme un méchant de dessin animé pendant 3 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 309,
+    "georjadit": true,
+    "texte": "Ris comme un méchant de dessin animé pendant 3 secondes en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 310,
+    "georjadit": true,
+    "texte": "Fais le bruit d'une moto qui accélère : VROUUUM ! !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 311,
+    "georjadit": false,
+    "texte": "Fais le bruit d'une moto qui accélère : VROUUUM ! !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 312,
+    "georjadit": true,
+    "texte": "Fais le bruit d'une moto qui accélère : VROUUUM ! en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 313,
+    "georjadit": true,
+    "texte": "Dis « Chaussettes sèches » trois fois très vite sans fourcher !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 314,
+    "georjadit": false,
+    "texte": "Dis « Chaussettes sèches » trois fois très vite sans fourcher !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 315,
+    "georjadit": true,
+    "texte": "Dis « Chaussettes sèches » trois fois très vite sans fourcher en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 316,
+    "georjadit": true,
+    "texte": "Fais le bruit d'une goutte d'eau avec ta bouche !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 317,
+    "georjadit": false,
+    "texte": "Fais le bruit d'une goutte d'eau avec ta bouche !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 318,
+    "georjadit": true,
+    "texte": "Fais le bruit d'une goutte d'eau avec ta bouche en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 319,
+    "georjadit": true,
+    "texte": "Prends l'air le plus choqué possible : 😱 !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 320,
+    "georjadit": false,
+    "texte": "Prends l'air le plus choqué possible : 😱 !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 321,
+    "georjadit": true,
+    "texte": "Prends l'air le plus choqué possible : 😱 en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 322,
+    "georjadit": true,
+    "texte": "Fais un sourire géant sans montrer tes dents !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 323,
+    "georjadit": false,
+    "texte": "Fais un sourire géant sans montrer tes dents !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 324,
+    "georjadit": true,
+    "texte": "Fais un sourire géant sans montrer tes dents en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 325,
+    "georjadit": true,
+    "texte": "Souffle comme un dragon qui crache du feu !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 326,
+    "georjadit": false,
+    "texte": "Souffle comme un dragon qui crache du feu !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 327,
+    "georjadit": true,
+    "texte": "Souffle comme un dragon qui crache du feu en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 328,
+    "georjadit": true,
+    "texte": "Chuchote ton prénom en faisant des grands gestes !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 329,
+    "georjadit": false,
+    "texte": "Chuchote ton prénom en faisant des grands gestes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 330,
+    "georjadit": true,
+    "texte": "Chuchote ton prénom en faisant des grands gestes en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 331,
+    "georjadit": true,
+    "texte": "Fais le bruit d'un vieux téléphone qui sonne !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 332,
+    "georjadit": false,
+    "texte": "Fais le bruit d'un vieux téléphone qui sonne !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 333,
+    "georjadit": true,
+    "texte": "Fais le bruit d'un vieux téléphone qui sonne en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 334,
+    "georjadit": true,
+    "texte": "Cligne très vite des yeux pendant 4 secondes !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 335,
+    "georjadit": false,
+    "texte": "Cligne très vite des yeux pendant 4 secondes !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 336,
+    "georjadit": true,
+    "texte": "Cligne très vite des yeux pendant 4 secondes en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 337,
+    "georjadit": true,
+    "texte": "Fais semblant de mâcher un chewing-gum géant !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 338,
+    "georjadit": false,
+    "texte": "Fais semblant de mâcher un chewing-gum géant !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 339,
+    "georjadit": true,
+    "texte": "Fais semblant de mâcher un chewing-gum géant en regardant le plafond !",
+    "categorie": "Grimace & Voix"
+  },
+  {
+    "id": 340,
+    "georjadit": true,
+    "texte": "Fais un check (poing contre poing) avec ton voisin de gauche !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 341,
+    "georjadit": false,
+    "texte": "Fais un check (poing contre poing) avec ton voisin de gauche !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 342,
+    "georjadit": true,
+    "texte": "Fais un check (poing contre poing) avec ton voisin de gauche le plus vite possible !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 343,
+    "georjadit": true,
+    "texte": "Change de place avec le joueur le plus proche de toi !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 344,
+    "georjadit": false,
+    "texte": "Change de place avec le joueur le plus proche de toi !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 345,
+    "georjadit": true,
+    "texte": "Change de place avec le joueur le plus proche de toi le plus vite possible !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 346,
+    "georjadit": true,
+    "texte": "Fais une révérence royale devant les autres joueurs !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 347,
+    "georjadit": false,
+    "texte": "Fais une révérence royale devant les autres joueurs !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 348,
+    "georjadit": true,
+    "texte": "Fais une révérence royale devant les autres joueurs le plus vite possible !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 349,
+    "georjadit": true,
+    "texte": "Applaudis le joueur à ta droite comme s'il avait gagné un Oscar !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 350,
+    "georjadit": false,
+    "texte": "Applaudis le joueur à ta droite comme s'il avait gagné un Oscar !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 351,
+    "georjadit": true,
+    "texte": "Applaudis le joueur à ta droite comme s'il avait gagné un Oscar le plus vite possible !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 352,
+    "georjadit": true,
+    "texte": "Mets-toi dos à dos avec un autre joueur !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 353,
+    "georjadit": false,
+    "texte": "Mets-toi dos à dos avec un autre joueur !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 354,
+    "georjadit": true,
+    "texte": "Mets-toi dos à dos avec un autre joueur le plus vite possible !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 355,
+    "georjadit": true,
+    "texte": "Fais un « High Five » (tape dans la main) à tout le monde !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 356,
+    "georjadit": false,
+    "texte": "Fais un « High Five » (tape dans la main) à tout le monde !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 357,
+    "georjadit": true,
+    "texte": "Fais un « High Five » (tape dans la main) à tout le monde le plus vite possible !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 358,
+    "georjadit": true,
+    "texte": "Pointe du doigt le joueur qui a le plus beau sourire !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 359,
+    "georjadit": false,
+    "texte": "Pointe du doigt le joueur qui a le plus beau sourire !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 360,
+    "georjadit": true,
+    "texte": "Pointe du doigt le joueur qui a le plus beau sourire le plus vite possible !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 361,
+    "georjadit": true,
+    "texte": "Imite la posture actuelle de ton voisin de droite !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 362,
+    "georjadit": false,
+    "texte": "Imite la posture actuelle de ton voisin de droite !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 363,
+    "georjadit": true,
+    "texte": "Imite la posture actuelle de ton voisin de droite le plus vite possible !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 364,
+    "georjadit": true,
+    "texte": "Forme un cœur avec tes mains vers le groupe !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 365,
+    "georjadit": false,
+    "texte": "Forme un cœur avec tes mains vers le groupe !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 366,
+    "georjadit": true,
+    "texte": "Forme un cœur avec tes mains vers le groupe le plus vite possible !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 367,
+    "georjadit": true,
+    "texte": "Salue tout le monde comme un président en campagne !",
+    "categorie": "Groupe"
+  },
+  {
+    "id": 368,
+    "georjadit": false,
+    "texte": "Salue tout le monde comme un président en campagne !",
+    "categorie": "Piège"
+  },
+  {
+    "id": 369,
+    "georjadit": true,
+    "texte": "Salue tout le monde comme un président en campagne le plus vite possible !",
+    "categorie": "Groupe"
+  }
+];
+let nbJoueurs = 3, dureeChrono = 10, categorieActive = "Toutes";
+let deck = [], carteActuelle = null, tempsRestant = 10, intervalId = null, estMute = false;
+let joueurs = new Array(), nomsSaisis = new Array("", "", "");
+let audioCtx = null;
+try { const s = localStorage.getItem("georjadit_scores"); if (s) joueurs = JSON.parse(s); } catch(e) {}
+function sauvegarder() { try { localStorage.setItem("georjadit_scores", JSON.stringify(joueurs)); } catch(e) {} }
+function afficherPage(p) {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  clearInterval(intervalId);
+  new Array("accueil", "config", "jeu", "scores").forEach(id => document.getElementById("page-" + id).classList.toggle("hidden", id !== p));
+  if (p === "scores") majPageScores();
+  if (p === "jeu") { majScoresJeu(); majFiltres(); }
+}
+function allerConfig() { nbJoueurs = 3; nomsSaisis = new Array("", "", ""); majConfigUI(); afficherPage("config"); }
+function changerNbJoueurs(d) {
+  nbJoueurs = Math.min(10, Math.max(2, nbJoueurs + d));
+  while (nomsSaisis.length < nbJoueurs) nomsSaisis.push("");
+  nomsSaisis = nomsSaisis.slice(0, nbJoueurs);
+  majConfigUI();
+}
+function majConfigUI() {
+  document.getElementById("txt-nb-joueurs").textContent = nbJoueurs;
+  document.getElementById("zone-durees").innerHTML = new Array(5, 10, 15, 20).map(s =>
+    "<button onclick=\"dureeChrono=" + s + ";majConfigUI()\" style=\"border:2px solid #1c7ed6;border-radius:10px;padding:0.35rem 0.65rem;font-weight:800;cursor:pointer;background:" + (dureeChrono===s?"#1c7ed6":"#fff") + ";color:" + (dureeChrono===s?"#fff":"#1864ab") + "\">" + s + "s</button>"
+  ).join("");
+  document.getElementById("grille-prenoms").innerHTML = nomsSaisis.map((n, i) =>
+    "<div class=\"champ-joueur\"><label>Joueur " + (i+1) + "</label><input type=\"text\" value=\"" + n + "\" oninput=\"nomsSaisis.splice(" + i + ",1,this.value)\" placeholder=\"Prénom du joueur " + (i+1) + "\"></div>"
+  ).join("");
+}
+function demarrerPartie() {
+  joueurs = nomsSaisis.map((n, i) => ({ nom: n.trim() || ("Joueur " + (i + 1)), score: 0 }));
+  sauvegarder(); carteActuelle = null; reconstruireDeck(); afficherCarteActive(); afficherPage("jeu"); jouerSifflet();
+}
+function reconstruireDeck() {
+  const f = categorieActive === "Toutes" ? TOUTES_LES_CARTES : TOUTES_LES_CARTES.filter(c => c.categorie === categorieActive || c.categorie === "Piège");
+  deck = f.slice().sort(() => Math.random() - 0.5);
+  document.getElementById("compteur-pile").textContent = deck.length + " cartes";
+}
+function majFiltres() {
+  const cats = new Array("Toutes").concat(Array.from(new Set(TOUTES_LES_CARTES.map(c => c.categorie).filter(c => c !== "Piège"))));
+  document.getElementById("filtres-categories").innerHTML = cats.map(c =>
+    "<button class=\"" + (categorieActive===c?"active":"") + "\" onclick=\"categorieActive='" + c + "';carteActuelle=null;reconstruireDeck();afficherCarteActive();majFiltres()\">" + c + "</button>"
+  ).join("");
+}
+function piocherCarte() {
+  if (deck.length === 0) reconstruireDeck();
+  clearInterval(intervalId);
+  carteActuelle = deck.pop();
+  document.getElementById("compteur-pile").textContent = deck.length + " cartes";
+  tempsRestant = dureeChrono;
+  afficherCarteActive(); jouerSifflet();
+  setTimeout(() => lireCarte(carteActuelle), 450);
+  intervalId = setInterval(() => {
+    if (tempsRestant > 1) { tempsRestant--; const el = document.getElementById("chrono-val"); if (el) { el.textContent = "⏱️ " + tempsRestant + "s"; if (tempsRestant <= 3) el.classList.add("urgent"); } }
+    else { tempsRestant = 0; const el = document.getElementById("chrono-val"); if (el) el.textContent = "⏱️ 0s"; clearInterval(intervalId); jouerCloche(); }
+  }, 1000);
+}
+function afficherCarteActive() {
+  const z = document.getElementById("zone-carte-active");
+  if (!carteActuelle) { z.innerHTML = "<div class=\"carte emplacement-vide\"><p>👈 Clique sur la pile<br>pour tirer la première carte !</p></div>"; return; }
+  const c = carteActuelle;
+  z.innerHTML = "<div class=\"carte face-carte " + (!c.georjadit?"piege":"") + "\"><div class=\"carte-header\"><span class=\"badge-cat\">" + c.categorie + "</span><div class=\"header-droite\">" + (!estMute?"<button class=\"btn-repeter\" onclick=\"lireCarte(carteActuelle)\">🔁</button>":"") + "<span id=\"chrono-val\" class=\"chrono " + (tempsRestant<=3?"urgent":"") + "\">⏱️ " + tempsRestant + "s</span></div></div><div class=\"carte-body\"><h2 class=\"annonce " + (c.georjadit?"valide":"attention") + "\">" + (c.georjadit?"📣 Georjadit a dit :":"⚠️ Attention :") + "</h2><p class=\"consigne\">" + c.texte + "</p></div><div class=\"carte-footer\" style=\"font-size:1.15rem;color:#1864ab;font-weight:900;\"><span>🧢 Georjadit</span></div></div>";
+}
+function majScoresJeu() {
+  document.getElementById("liste-joueurs-jeu").innerHTML = joueurs.map((j, i) =>
+    "<li><span>" + j.nom + "</span><div class=\"score-actions\"><button class=\"btn-m\" onclick=\"modScore(" + i + ",-1)\">-</button><b>" + j.score + "</b><button class=\"btn-p\" onclick=\"modScore(" + i + ",1)\">+</button></div></li>"
+  ).join("");
+}
+function modScore(i, d) { const j = joueurs.at(i); j.score = Math.max(0, j.score + d); sauvegarder(); majScoresJeu(); }
+function majPageScores() {
+  document.getElementById("btn-retour-jeu").classList.toggle("hidden", joueurs.length === 0);
+  const cs = document.getElementById("contenu-scores");
+  if (joueurs.length === 0) { cs.innerHTML = "<div class=\"aucun-score\"><p>Aucune partie enregistrée !</p><button class=\"btn-principal\" onclick=\"allerConfig()\">🎲 Commencer</button></div>"; return; }
+  const tries = joueurs.slice().sort((a, b) => b.score - a.score);
+  cs.innerHTML = "<ul class=\"liste-classement\">" + tries.map((j, r) => "<li class=\"" + (r===0?"premier":"") + "\"><div class=\"rang-nom\"><span>" + (r===0?"🥇":r===1?"🥈":r===2?"🥉":"#"+(r+1)) + "</span><strong>" + j.nom + "</strong></div><span class=\"badge-points\">" + j.score + " pt" + (j.score>1?"s":"") + "</span></li>").join("") + "</ul><div class=\"actions-scores-bas\"><button class=\"btn-reset\" onclick=\"joueurs.forEach(x=>x.score=0);sauvegarder();majPageScores()\">🔄 Remettre à 0</button><button class=\"btn-principal\" onclick=\"allerConfig()\">🎲 Nouvelle partie</button></div>";
+}
+function basculerMute() {
+  estMute = !estMute;
+  const b = document.getElementById("btn-mute");
+  b.textContent = estMute ? "🔇 Muet" : "🔊 Son";
+  b.classList.toggle("actif", estMute);
+  if (estMute && window.speechSynthesis) window.speechSynthesis.cancel();
+  afficherCarteActive();
+}
+function lireCarte(c) {
+  if (estMute || !c || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  setTimeout(() => {
+    const u = new SpeechSynthesisUtterance(c.georjadit ? "Georjadit a dit : " + c.texte : c.texte);
+    u.lang = "fr-FR"; u.rate = 1.05;
+    const v = window.speechSynthesis.getVoices().find(x => x.lang.toLowerCase().includes("fr"));
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }, 60);
+}
+function getCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
+function jouerSifflet() {
+  if (estMute) return; const ctx = getCtx(), now = ctx.currentTime, osc = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), mg = ctx.createGain();
+  osc.frequency.setValueAtTime(2850, now); osc.frequency.linearRampToValueAtTime(3250, now + 0.35);
+  lfo.frequency.value = 38; lg.gain.value = 110; lfo.connect(lg); lg.connect(osc.frequency);
+  mg.gain.setValueAtTime(0.001, now); mg.gain.linearRampToValueAtTime(0.22, now + 0.03); mg.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+  osc.connect(mg); mg.connect(ctx.destination); osc.start(now); lfo.start(now); osc.stop(now + 0.43); lfo.stop(now + 0.43);
+}
+function jouerCloche() {
+  if (estMute) return; const ctx = getCtx(), now = ctx.currentTime;
+  new Array(880, 1318.5, 1760, 2489).forEach((f, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.28/(i+1), now + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4 - i*0.2);
+    o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 1.45);
+  });
+}
+document.addEventListener("keydown", e => { if (e.target.tagName !== "INPUT" && e.key.toLowerCase() === "m") basculerMute(); });
+</script></body></html>
