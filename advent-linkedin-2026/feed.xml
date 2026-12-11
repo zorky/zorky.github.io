@@ -6,7 +6,21 @@
     <atom:link href="https://duval.dev/advent-linkedin-2026/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Un post LinkedIn par jour, du 1er au 24 décembre 2026.</description>
     <language>fr</language>
-    <lastBuildDate>Thu, 10 Dec 2026 11:24:52 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:59:12 GMT</lastBuildDate>
+    <item>
+      <title>Jour 11 : Neuralese</title>
+      <link>https://lnkd.in/p/eZNy9Bj8</link>
+      <guid isPermaLink="false">advent-2026-11</guid>
+      <pubDate>Fri, 11 Dec 2026 07:00:00 GMT</pubDate>
+      <category>LLM</category>
+      <category>IA</category>
+      <category>GenAI</category>
+      <category>Neuralese</category>
+      <category>Régulation</category>
+      <description>Post LinkedIn : https://lnkd.in/p/eZNy9Bj8
+
+Calendrier : https://duval.dev/advent-linkedin-2026/#11</description>
+    </item>
     <item>
       <title>Jour 10 : Claude et sécurité : UserPromptSubmit et PreToolUse</title>
       <link>https://lnkd.in/p/eqP3NneQ</link>
