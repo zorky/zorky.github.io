@@ -36,7 +36,7 @@ window.ADVENT_POSTS = [
   { day: 9,  title: "A/B Testing Qwen 4 vs Qwen 3.8", text: "", url: "https://lnkd.in/p/euReREuw", tags: ["Qwen", "GenAI", "EDD", "Evaluation"], image: "" },
   { day: 10, title: "Claude et sécurité : UserPromptSubmit et PreToolUse", text: "", url: "https://lnkd.in/p/eqP3NneQ", tags: ["Claude", "ClaudeCode", "Security", "Secrets", "Hooks"], image: "" },
   { day: 11, title: "Neuralese", text: "", url: "https://lnkd.in/p/eZNy9Bj8", tags: ["LLM", "IA", "GenAI", "Neuralese", "Régulation"], image: "" },
-  { day: 12, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 12, title: "Extension Claude pour VS Code", text: "", url: "https://lnkd.in/p/e6sZvqib", tags: ["Claude", "VSCode", "GenAI", "ClaudeCode"], image: "" },
   { day: 13, title: "", text: "", url: "", tags: [], image: "" },
   { day: 14, title: "", text: "", url: "", tags: [], image: "" },
   { day: 15, title: "", text: "", url: "", tags: [], image: "" },

@@ -6,7 +6,20 @@
     <atom:link href="https://duval.dev/advent-linkedin-2026/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Un post LinkedIn par jour, du 1er au 24 décembre 2026.</description>
     <language>fr</language>
-    <lastBuildDate>Fri, 11 Dec 2026 10:59:12 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 11:59:57 GMT</lastBuildDate>
+    <item>
+      <title>Jour 12 : Extension Claude pour VS Code</title>
+      <link>https://lnkd.in/p/e6sZvqib</link>
+      <guid isPermaLink="false">advent-2026-12</guid>
+      <pubDate>Sat, 12 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Claude</category>
+      <category>VSCode</category>
+      <category>GenAI</category>
+      <category>ClaudeCode</category>
+      <description>Post LinkedIn : https://lnkd.in/p/e6sZvqib
+
+Calendrier : https://duval.dev/advent-linkedin-2026/#12</description>
+    </item>
     <item>
       <title>Jour 11 : Neuralese</title>
       <link>https://lnkd.in/p/eZNy9Bj8</link>
