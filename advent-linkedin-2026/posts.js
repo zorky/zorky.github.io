@@ -38,7 +38,7 @@ window.ADVENT_POSTS = [
   { day: 11, title: "Neuralese", text: "", url: "https://lnkd.in/p/eZNy9Bj8", tags: ["LLM", "IA", "GenAI", "Neuralese", "Régulation"], image: "" },
   { day: 12, title: "Extension Claude pour VS Code", text: "", url: "https://lnkd.in/p/e6sZvqib", tags: ["Claude", "VSCode", "GenAI", "ClaudeCode"], image: "" },
   { day: 13, title: "Django vs FastAPI", text: "", url: "https://lnkd.in/p/e2G7Wi4K", tags: ["Django", "FastAPI", "API", "DRF"], image: "" },
-  { day: 14, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 14, title: "Mon assistant IA sait calculer… sans calculer", text: "", url: "https://lnkd.in/p/eGv-Pb26", tags: ["LLM", "IA", "Tools", "Calculs", "Tokens", "Prediction"], image: "" },
   { day: 15, title: "", text: "", url: "", tags: [], image: "" },
   { day: 16, title: "", text: "", url: "", tags: [], image: "" },
   { day: 17, title: "", text: "", url: "", tags: [], image: "" },
