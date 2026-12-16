@@ -40,7 +40,7 @@ window.ADVENT_POSTS = [
   { day: 13, title: "Django vs FastAPI", text: "", url: "https://lnkd.in/p/e2G7Wi4K", tags: ["Django", "FastAPI", "API", "DRF"], image: "" },
   { day: 14, title: "Mon assistant IA sait calculer… sans calculer", text: "", url: "https://lnkd.in/p/eGv-Pb26", tags: ["LLM", "IA", "Tools", "Calculs", "Tokens", "Prediction"], image: "" },
   { day: 15, title: "Claude et la sandbox", text: "", url: "https://lnkd.in/p/eCrqK_wq", tags: ["Claude", "Security", "Sandbox"], image: "" },
-  { day: 16, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 16, title: "Sentry : la sonde prod", text: "", url: "https://lnkd.in/p/e97XebMJ", tags: ["Sentry", "Monitoring", "Observabilité", "Django", "Angular", "Python", "DevOps"], image: "" },
   { day: 17, title: "", text: "", url: "", tags: [], image: "" },
   { day: 18, title: "", text: "", url: "", tags: [], image: "" },
   { day: 19, title: "", text: "", url: "", tags: [], image: "" },
