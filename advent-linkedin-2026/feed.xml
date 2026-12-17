@@ -6,7 +6,23 @@
     <atom:link href="https://duval.dev/advent-linkedin-2026/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Un post LinkedIn par jour, du 1er au 24 décembre 2026.</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 16 Dec 2026 11:08:41 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 10:07:53 GMT</lastBuildDate>
+    <item>
+      <title>Jour 17 : Déploiement avec Claude et Jenkins : MCP et skill</title>
+      <link>https://lnkd.in/p/esmvk4pJ</link>
+      <guid isPermaLink="false">advent-2026-17</guid>
+      <pubDate>Thu, 17 Dec 2026 07:00:00 GMT</pubDate>
+      <category>GenAI</category>
+      <category>MCP</category>
+      <category>Jenkins</category>
+      <category>Skill</category>
+      <category>ClaudeCode</category>
+      <category>CICD</category>
+      <category>DevOps</category>
+      <description>Post LinkedIn : https://lnkd.in/p/esmvk4pJ
+
+Calendrier : https://duval.dev/advent-linkedin-2026/#17</description>
+    </item>
     <item>
       <title>Jour 16 : Sentry : la sonde prod</title>
       <link>https://lnkd.in/p/e97XebMJ</link>
