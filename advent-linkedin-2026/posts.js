@@ -42,7 +42,7 @@ window.ADVENT_POSTS = [
   { day: 15, title: "Claude et la sandbox", text: "", url: "https://lnkd.in/p/eCrqK_wq", tags: ["Claude", "Security", "Sandbox"], image: "" },
   { day: 16, title: "Sentry : la sonde prod", text: "", url: "https://lnkd.in/p/e97XebMJ", tags: ["Sentry", "Monitoring", "Observabilité", "Django", "Angular", "Python", "DevOps"], image: "" },
   { day: 17, title: "Déploiement avec Claude et Jenkins : MCP et skill", text: "", url: "https://lnkd.in/p/esmvk4pJ", tags: ["GenAI", "MCP", "Jenkins", "Skill", "ClaudeCode", "CICD", "DevOps"], image: "" },
-  { day: 18, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 18, title: "JavaScript et quelques pièges", text: "", url: "https://lnkd.in/p/efVVP7Ne", tags: ["JavaScript", "JS", "AngularJS", "TypeScript", "Dev"], image: "" },
   { day: 19, title: "", text: "", url: "", tags: [], image: "" },
   { day: 20, title: "", text: "", url: "", tags: [], image: "" },
   { day: 21, title: "", text: "", url: "", tags: [], image: "" },
