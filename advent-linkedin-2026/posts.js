@@ -45,7 +45,7 @@ window.ADVENT_POSTS = [
   { day: 18, title: "JavaScript et quelques pièges", text: "", url: "https://lnkd.in/p/efVVP7Ne", tags: ["JavaScript", "JS", "AngularJS", "TypeScript", "Dev"], image: "" },
   { day: 19, title: "Failles, fuites, quantique : le trio qui monte", text: "", url: "https://lnkd.in/p/e7qtuDdV", tags: ["Cyber", "PostQuantique", "Sécurité", "Quantique"], image: "" },
   { day: 20, title: "Les lois immuables du développement logiciel", text: "", url: "https://lnkd.in/p/eFbxnHCj", tags: ["Dev", "GenieLogiciel", "Agilité"], image: "" },
-  { day: 21, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 21, title: "Claude App et les widgets", text: "", url: "https://lnkd.in/p/eG-qKAT7", tags: ["Claude", "Android", "iPhone", "Widgets"], image: "" },
   { day: 22, title: "", text: "", url: "", tags: [], image: "" },
   { day: 23, title: "", text: "", url: "", tags: [], image: "" },
   { day: 24, title: "", text: "", url: "", tags: [], image: "" },
