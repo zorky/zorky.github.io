@@ -6,7 +6,21 @@
     <atom:link href="https://duval.dev/advent-linkedin-2026/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Un post LinkedIn par jour, du 1er au 24 décembre 2026.</description>
     <language>fr</language>
-    <lastBuildDate>Mon, 21 Dec 2026 11:55:33 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 11:19:18 GMT</lastBuildDate>
+    <item>
+      <title>Jour 22 : Angular et FastAPI skills</title>
+      <link>https://lnkd.in/p/eqErFFSS</link>
+      <guid isPermaLink="false">advent-2026-22</guid>
+      <pubDate>Tue, 22 Dec 2026 07:00:00 GMT</pubDate>
+      <category>FastAPI</category>
+      <category>Angular</category>
+      <category>IA</category>
+      <category>Python</category>
+      <category>Agent</category>
+      <description>Post LinkedIn : https://lnkd.in/p/eqErFFSS
+
+Calendrier : https://duval.dev/advent-linkedin-2026/#22</description>
+    </item>
     <item>
       <title>Jour 21 : Claude App et les widgets</title>
       <link>https://lnkd.in/p/eG-qKAT7</link>
