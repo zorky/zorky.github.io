@@ -6,7 +6,20 @@
     <atom:link href="https://duval.dev/advent-linkedin-2026/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Un post LinkedIn par jour, du 1er au 24 décembre 2026.</description>
     <language>fr</language>
-    <lastBuildDate>Tue, 22 Dec 2026 11:19:18 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:54:59 GMT</lastBuildDate>
+    <item>
+      <title>Jour 23 : La compaction et le hook PreCompact dans Claude</title>
+      <link>https://lnkd.in/p/eExDrYr7</link>
+      <guid isPermaLink="false">advent-2026-23</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Claude</category>
+      <category>Compact</category>
+      <category>Handoff</category>
+      <category>IA</category>
+      <description>Post LinkedIn : https://lnkd.in/p/eExDrYr7
+
+Calendrier : https://duval.dev/advent-linkedin-2026/#23</description>
+    </item>
     <item>
       <title>Jour 22 : Angular et FastAPI skills</title>
       <link>https://lnkd.in/p/eqErFFSS</link>
