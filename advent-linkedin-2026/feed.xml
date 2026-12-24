@@ -6,7 +6,23 @@
     <atom:link href="https://duval.dev/advent-linkedin-2026/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Un post LinkedIn par jour, du 1er au 24 décembre 2026.</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 23 Dec 2026 10:54:59 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:04:02 GMT</lastBuildDate>
+    <item>
+      <title>Jour 24 : Comparer 2 ou 3 LLM sur la même carte GPU, sans réécrire sa config à chaque fois avec Docker</title>
+      <link>https://lnkd.in/p/ePMv_c6k</link>
+      <guid isPermaLink="false">advent-2026-24</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+      <category>Docker</category>
+      <category>Profiles</category>
+      <category>vLLM</category>
+      <category>LLM</category>
+      <category>IA</category>
+      <category>DevOps</category>
+      <category>Tips</category>
+      <description>Post LinkedIn : https://lnkd.in/p/ePMv_c6k
+
+Calendrier : https://duval.dev/advent-linkedin-2026/#24</description>
+    </item>
     <item>
       <title>Jour 23 : La compaction et le hook PreCompact dans Claude</title>
       <link>https://lnkd.in/p/eExDrYr7</link>

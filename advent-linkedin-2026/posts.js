@@ -48,5 +48,5 @@ window.ADVENT_POSTS = [
   { day: 21, title: "Claude App et les widgets", text: "", url: "https://lnkd.in/p/eG-qKAT7", tags: ["Claude", "Android", "iPhone", "Widgets"], image: "" },
   { day: 22, title: "Angular et FastAPI skills", text: "", url: "https://lnkd.in/p/eqErFFSS", tags: ["FastAPI", "Angular", "IA", "Python", "Agent"], image: "" },
   { day: 23, title: "La compaction et le hook PreCompact dans Claude", text: "", url: "https://lnkd.in/p/eExDrYr7", tags: ["Claude", "Compact", "Handoff", "IA"], image: "" },
-  { day: 24, title: "", text: "", url: "", tags: [], image: "" },
+  { day: 24, title: "Comparer 2 ou 3 LLM sur la même carte GPU, sans réécrire sa config à chaque fois avec Docker", text: "", url: "https://lnkd.in/p/ePMv_c6k", tags: ["Docker", "Profiles", "vLLM", "LLM", "IA", "DevOps", "Tips"], image: "" },
 ];
